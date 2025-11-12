@@ -1,0 +1,16 @@
+{
+  "family": "saas-task-primary",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "512",
+  "memory": "1024",
+  "containerDefinitions": [{
+    "name": "app",
+    "image": "123456789012.dkr.ecr.ap-southeast-1.amazonaws.com/saas-app:latest",
+    "portMappings": [{ "containerPort": 8080 }],
+    "essential": true,
+    "environment": [
+      { "name": "REGION", "value": "ap-southeast-1" }
+    ]
+  }]
+}
